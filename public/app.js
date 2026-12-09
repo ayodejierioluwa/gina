@@ -13,7 +13,6 @@
   var unlockBtn = document.getElementById('unlock-btn');
   var loginError = document.getElementById('login-error');
 
-  var pingChannelBadge = document.getElementById('ping-channel-badge');
   var pingReasonPills = document.querySelectorAll('[data-ping-reason]');
   var pingMessageInput = document.getElementById('ping-message');
   var pingBtn = document.getElementById('ping-btn');
@@ -118,19 +117,10 @@
     });
   }
 
-  function updateChannelBadge(channels) {
-    if (Array.isArray(channels) && channels.length > 0) {
-      pingChannelBadge.textContent = 'Live (' + channels.join(', ') + ')';
-    } else {
-      pingChannelBadge.textContent = 'Local mode';
-    }
-  }
-
-  function showApp(channels) {
+  function showApp() {
     lockView.hidden = true;
     appView.hidden = false;
     lockBtn.hidden = false;
-    updateChannelBadge(channels);
     loadNotes();
   }
 
@@ -169,8 +159,8 @@
       empty.className = 'empty-state';
       empty.textContent =
         state.filter === 'done'
-          ? 'Nothing marked talked about yet.'
-          : 'Nothing saved yet. Drop a thought above whenever.';
+          ? 'Nothing talked about yet.'
+          : 'Nothing saved yet.';
       notesList.replaceChildren(empty);
       return;
     }
@@ -212,7 +202,7 @@
       deleteBtn.type = 'button';
       deleteBtn.className = 'note-action-btn note-action-danger';
       var isArmed = state.pendingDeleteId === note.id;
-      deleteBtn.textContent = isArmed ? 'Confirm remove?' : 'Remove';
+      deleteBtn.textContent = isArmed ? 'Sure?' : 'Remove';
       deleteBtn.addEventListener('click', function () {
         if (state.pendingDeleteId !== note.id) {
           state.pendingDeleteId = note.id;
@@ -274,7 +264,7 @@
     evt.preventDefault();
     var passphrase = passphraseInput.value;
     if (!passphrase || passphrase.length < 8) {
-      setStatus(loginError, 'Enter the full passphrase.', true);
+      setStatus(loginError, 'Enter the secret word.', true);
       return;
     }
 
@@ -288,10 +278,10 @@
       unlockBtn.disabled = false;
       passphraseInput.value = '';
       if (!res.ok) {
-        setStatus(loginError, res.data.error || 'Could not unlock.', true);
+        setStatus(loginError, res.data.error || 'Wrong secret word.', true);
         return;
       }
-      showApp(res.data.channelsConfigured || []);
+      showApp();
     });
   });
 
@@ -315,7 +305,7 @@
 
   pingBtn.addEventListener('click', function () {
     pingBtn.disabled = true;
-    setStatus(pingStatus, 'Sending ping...', false);
+    setStatus(pingStatus, 'Sending...', false);
 
     apiFetch('/api/ping', {
       method: 'POST',
@@ -334,16 +324,7 @@
         return;
       }
       pingMessageInput.value = '';
-      var notif = res.data.notification || {};
-      if (notif.delivered) {
-        setStatus(pingStatus, 'Ping delivered (' + notif.channels.join(', ') + ').', false);
-      } else {
-        setStatus(
-          pingStatus,
-          'Ping recorded locally (add Telegram/ntfy env vars for phone push).',
-          false
-        );
-      }
+      setStatus(pingStatus, 'Ping sent. I\'ll check in soon.', false);
     });
   });
 
@@ -410,9 +391,9 @@
       }
       var notif = res.data.notification || {};
       if (notif.delivered) {
-        setStatus(noteStatus, 'Saved and pinged.', false);
+        setStatus(noteStatus, 'Saved, pinged me too.', false);
       } else {
-        setStatus(noteStatus, 'Saved for later.', false);
+        setStatus(noteStatus, 'Saved.', false);
       }
     });
   });
@@ -434,10 +415,9 @@
 
   apiFetch('/api/auth/me').then(function (res) {
     if (res.ok && res.data.authenticated) {
-      showApp(res.data.channelsConfigured || []);
+      showApp();
     } else {
       showLock();
     }
   });
 })();
-

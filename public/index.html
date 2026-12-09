@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="referrer" content="no-referrer">
   <!-- TODO(security): frame-ancestors 'none', X-Frame-Options: DENY, X-Content-Type-Options: nosniff, and Permissions-Policy are enforced in vercel.json and lib/security.js HTTP response headers. -->
-  <title>Notes for Later · For Gina</title>
+  <title>For Princess Gina</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -14,7 +14,7 @@
     <div class="status-bar-inner">
       <div class="status-brand">
         <span class="status-dot" aria-hidden="true"></span>
-        <span class="mono-label">For Gina</span>
+        <span class="mono-label">For Princess Gina</span>
       </div>
       <div class="status-controls">
         <a class="bar-btn bar-link" href="/lounge/">Lounge</a>
@@ -30,10 +30,10 @@
 
   <main class="editorial-column">
     <section id="lock-view" class="lock-section" aria-labelledby="lock-title">
-      <p class="eyebrow">PRIVATE NOTEBOOK</p>
-      <h1 id="lock-title" class="hero-title">Notes for later.</h1>
+      <p class="eyebrow">For Princess Gina</p>
+      <h1 id="lock-title" class="hero-title">Notes for later</h1>
       <p class="hero-subtitle">
-        Private page for Gina. Enter our secret word to open.
+        Enter our secret word to open.
       </p>
 
       <form id="login-form" class="card lock-card" novalidate>
@@ -46,7 +46,7 @@
             autocomplete="current-password"
             minlength="8"
             maxlength="128"
-            placeholder="Enter passphrase"
+            placeholder="Secret word"
             required
           >
           <button id="unlock-btn" class="btn-primary" type="submit">Open</button>
@@ -57,21 +57,16 @@
 
     <section id="app-view" class="app-section" hidden>
       <div class="app-intro">
-        <p class="eyebrow">FOR GEORGINA</p>
+        <p class="eyebrow">For Princess Gina</p>
         <h1 class="hero-title">Drop whatever you want us to talk about later.</h1>
         <p class="hero-subtitle">
-          Random thoughts, long rants, or things to bring up when we actually hang out. And if you can't reach me, ping me from here.
+          Random thoughts, long rants, or anything you want to bring up next time we talk. And if you need my attention or can't reach me, ping me from here.
         </p>
       </div>
 
       <section id="ping-card" class="card section-card" aria-labelledby="ping-heading">
-        <div class="card-head-row">
-          <div>
-            <h2 id="ping-heading" class="card-title">Can't reach me?</h2>
-            <p class="card-sub">Sends a straight notification to my phone.</p>
-          </div>
-          <span id="ping-channel-badge" class="soft-badge">Ready</span>
-        </div>
+        <h2 id="ping-heading" class="card-title">Need my attention?</h2>
+        <p class="card-sub">If you can't reach me on WhatsApp or just need me, tap below.</p>
 
         <div class="pill-row" role="group" aria-label="Ping reason">
           <button type="button" class="choice-pill is-selected" data-ping-reason="Check WhatsApp" aria-pressed="true">
@@ -91,18 +86,18 @@
           class="text-input"
           type="text"
           maxlength="140"
-          placeholder="Optional 1-line note (e.g. pick up your phone 😂)"
+          placeholder="Add a quick note if you want (optional)"
         >
 
         <div class="card-action-row">
-          <button id="ping-btn" class="btn-primary btn-full" type="button">Ping me now</button>
+          <button id="ping-btn" class="btn-primary btn-full" type="button">Ping me</button>
         </div>
         <p id="ping-status" class="form-status" role="status" aria-live="polite"></p>
       </section>
 
       <section id="composer-card" class="card section-card" aria-labelledby="composer-heading">
-        <h2 id="composer-heading" class="card-title">Save a thought for later</h2>
-        <p class="card-sub">Anything you don't want to forget before we talk.</p>
+        <h2 id="composer-heading" class="card-title">Leave a note</h2>
+        <p class="card-sub">So neither of us forgets.</p>
 
         <form id="note-form" novalidate>
           <div class="composer-meta">
@@ -119,7 +114,7 @@
             class="text-area"
             rows="4"
             maxlength="1000"
-            placeholder="Write whatever's on your mind..."
+            placeholder="What's on your mind?"
             required
           ></textarea>
 
@@ -132,7 +127,7 @@
 
           <label class="checkbox-row">
             <input id="note-notify" type="checkbox" checked>
-            <span>Ping him when I save this</span>
+            <span>Let me know when you save this</span>
           </label>
 
           <button id="save-note-btn" class="btn-secondary btn-full" type="submit">Save note</button>
@@ -142,7 +137,7 @@
 
       <section id="notes-board" class="board-section" aria-labelledby="board-heading">
         <div class="board-head">
-          <h2 id="board-heading" class="card-title">Topics Board</h2>
+          <h2 id="board-heading" class="card-title">Saved notes</h2>
           <span id="board-count" class="mono-counter">0 notes</span>
         </div>
 
@@ -164,11 +159,10 @@
   </main>
 
   <footer class="site-footer">
-    <p>Made for Gina. Calm vibes only.</p>
+    <p>For Princess Gina.</p>
     <img src="/signature.png" alt="Signature" class="footer-signature">
   </footer>
 
   <script src="/app.js" defer></script>
 </body>
 </html>
-
