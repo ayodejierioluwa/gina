@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
+  <!-- TODO(security): frame-ancestors 'none', X-Frame-Options: DENY, X-Content-Type-Options: nosniff, and Permissions-Policy are enforced in vercel.json and lib/security.js HTTP response headers. -->
+  <title>Notes for Later · For Gina</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="status-bar" aria-label="Status bar">
+    <div class="status-bar-inner">
+      <div class="status-brand">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="mono-label">For Gina</span>
+      </div>
+      <div class="status-controls">
+        <a class="bar-btn bar-link" href="/lounge/">Lounge</a>
+        <button id="theme-toggle" class="bar-btn" type="button" aria-pressed="false" aria-label="Toggle evening mode">
+          <span id="theme-toggle-label">Evening</span>
+        </button>
+        <button id="lock-btn" class="bar-btn" type="button" hidden>
+          Lock
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="editorial-column">
+    <section id="lock-view" class="lock-section" aria-labelledby="lock-title">
+      <p class="eyebrow">PRIVATE NOTEBOOK</p>
+      <h1 id="lock-title" class="hero-title">Notes for later.</h1>
+      <p class="hero-subtitle">
+        Private page for Gina. Enter our secret word to open.
+      </p>
+
+      <form id="login-form" class="card lock-card" novalidate>
+        <label for="passphrase-input" class="field-label">Secret word</label>
+        <div class="lock-row">
+          <input
+            id="passphrase-input"
+            class="text-input"
+            type="password"
+            autocomplete="current-password"
+            minlength="8"
+            maxlength="128"
+            placeholder="Enter passphrase"
+            required
+          >
+          <button id="unlock-btn" class="btn-primary" type="submit">Open</button>
+        </div>
+        <p id="login-error" class="form-status form-status-error" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="app-view" class="app-section" hidden>
+      <div class="app-intro">
+        <p class="eyebrow">FOR GEORGINA</p>
+        <h1 class="hero-title">Drop whatever you want us to talk about later.</h1>
+        <p class="hero-subtitle">
+          Random thoughts, long rants, or things to bring up when we actually hang out. And if you can't reach me, ping me from here.
+        </p>
+      </div>
+
+      <section id="ping-card" class="card section-card" aria-labelledby="ping-heading">
+        <div class="card-head-row">
+          <div>
+            <h2 id="ping-heading" class="card-title">Can't reach me?</h2>
+            <p class="card-sub">Sends a straight notification to my phone.</p>
+          </div>
+          <span id="ping-channel-badge" class="soft-badge">Ready</span>
+        </div>
+
+        <div class="pill-row" role="group" aria-label="Ping reason">
+          <button type="button" class="choice-pill is-selected" data-ping-reason="Check WhatsApp" aria-pressed="true">
+            Check WhatsApp
+          </button>
+          <button type="button" class="choice-pill" data-ping-reason="Call when free" aria-pressed="false">
+            Call when free
+          </button>
+          <button type="button" class="choice-pill" data-ping-reason="Just checking in" aria-pressed="false">
+            Just checking in
+          </button>
+        </div>
+
+        <label for="ping-message" class="sr-only">Optional short message</label>
+        <input
+          id="ping-message"
+          class="text-input"
+          type="text"
+          maxlength="140"
+          placeholder="Optional 1-line note (e.g. pick up your phone 😂)"
+        >
+
+        <div class="card-action-row">
+          <button id="ping-btn" class="btn-primary btn-full" type="button">Ping me now</button>
+        </div>
+        <p id="ping-status" class="form-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="composer-card" class="card section-card" aria-labelledby="composer-heading">
+        <h2 id="composer-heading" class="card-title">Save a thought for later</h2>
+        <p class="card-sub">Anything you don't want to forget before we talk.</p>
+
+        <form id="note-form" novalidate>
+          <div class="composer-meta">
+            <div class="pill-row" role="group" aria-label="Who is writing">
+              <button type="button" class="author-pill is-selected" data-author="Gina" aria-pressed="true">Gina</button>
+              <button type="button" class="author-pill" data-author="Me" aria-pressed="false">Me</button>
+            </div>
+            <span id="char-count" class="mono-counter">0 / 1000</span>
+          </div>
+
+          <label for="note-text" class="sr-only">Your note</label>
+          <textarea
+            id="note-text"
+            class="text-area"
+            rows="4"
+            maxlength="1000"
+            placeholder="Write whatever's on your mind..."
+            required
+          ></textarea>
+
+          <div class="tag-row" role="group" aria-label="Note tag">
+            <button type="button" class="tag-pill is-selected" data-tag="Talk later" aria-pressed="true">Talk later</button>
+            <button type="button" class="tag-pill" data-tag="Random thought" aria-pressed="false">Random thought</button>
+            <button type="button" class="tag-pill" data-tag="Rant" aria-pressed="false">Rant</button>
+            <button type="button" class="tag-pill" data-tag="Quiet outing" aria-pressed="false">Quiet outing</button>
+          </div>
+
+          <label class="checkbox-row">
+            <input id="note-notify" type="checkbox" checked>
+            <span>Ping him when I save this</span>
+          </label>
+
+          <button id="save-note-btn" class="btn-secondary btn-full" type="submit">Save note</button>
+          <p id="note-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section id="notes-board" class="board-section" aria-labelledby="board-heading">
+        <div class="board-head">
+          <h2 id="board-heading" class="card-title">Topics Board</h2>
+          <span id="board-count" class="mono-counter">0 notes</span>
+        </div>
+
+        <div class="filter-tabs" role="tablist" aria-label="Filter saved notes">
+          <button type="button" class="filter-tab is-active" data-filter="open" role="tab" aria-selected="true">
+            To talk about
+          </button>
+          <button type="button" class="filter-tab" data-filter="done" role="tab" aria-selected="false">
+            Talked about
+          </button>
+          <button type="button" class="filter-tab" data-filter="all" role="tab" aria-selected="false">
+            All
+          </button>
+        </div>
+
+        <div id="notes-list" class="notes-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made for Gina. Calm vibes only.</p>
+    <img src="/signature.png" alt="Signature" class="footer-signature">
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
+

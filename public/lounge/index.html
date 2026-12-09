@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="referrer" content="no-referrer">
+  <!-- TODO(security): frame-ancestors 'none', X-Frame-Options: DENY, X-Content-Type-Options: nosniff, and Permissions-Policy cannot be enforced via HTML <meta> tags; they are enforced in the accompanying _headers file for static hosting. -->
+  <title>For Gina</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="status-bar" aria-label="Status bar">
+    <div class="status-bar-inner">
+      <div class="status-brand">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="mono-label">For Gina</span>
+      </div>
+      <div class="status-controls">
+        <a class="theme-toggle bar-link" href="/">Notes</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle evening mode">
+          <span id="theme-toggle-label">Evening</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="editorial-column">
+    <section class="hero reveal" aria-labelledby="hero-title">
+      <p class="eyebrow">FOR GEORGINA</p>
+      <h1 id="hero-title" class="hero-title">Made something quiet for you, Princess.</h1>
+      <p class="hero-subtitle">
+        Had free time at work today and figured you'd prefer something calm over anything loud.
+      </p>
+    </section>
+
+    <section id="sarcasm-section" class="section reveal" aria-labelledby="sarcasm-heading">
+      <div class="section-header">
+        <h2 id="sarcasm-heading" class="section-title">How sarcastic are you today?</h2>
+        <p class="section-lead">Just so I know what I'm walking into.</p>
+      </div>
+
+      <div id="sarcasm-card" class="card sarcasm-card">
+        <div class="slider-wrap">
+          <div class="slider-label-row">
+            <label for="sarcasm-slider" class="slider-label">Gina's mood</label>
+            <span id="sarcasm-percent" class="mono-value">75%</span>
+          </div>
+          <input id="sarcasm-slider" class="sarcasm-slider" type="range" min="0" max="100" value="75">
+          <div class="slider-scale" aria-hidden="true">
+            <span>Actually nice</span>
+            <span>Usual Gina</span>
+            <span>Heavy</span>
+          </div>
+        </div>
+
+        <div class="telemetry-grid">
+          <div class="telemetry-cell">
+            <span class="telemetry-label">MY CHANCES</span>
+            <strong id="survival-value" class="telemetry-value">50-50</strong>
+          </div>
+          <div class="telemetry-cell">
+            <span class="telemetry-label">REPLY LENGTH</span>
+            <strong id="reply-len-value" class="telemetry-value">One word</strong>
+          </div>
+        </div>
+
+        <div class="diagnosis-box">
+          <p id="sarcasm-diagnosis" class="diagnosis-text">
+            Thick enough to cut with a knife already. Classic Gina.
+          </p>
+        </div>
+
+        <div id="specimen-box" class="specimen-box">
+          <blockquote id="specimen-quote" class="specimen-quote">
+            "Oh really? Tell me more."
+          </blockquote>
+          <p id="specimen-note" class="specimen-note">
+            She definitely does not want to hear more.
+          </p>
+        </div>
+
+        <button id="slice-btn" class="btn-secondary btn-full" type="button">
+          Another one
+        </button>
+      </div>
+    </section>
+
+    <section id="notes-section" class="section reveal" aria-labelledby="notes-heading">
+      <div class="section-header">
+        <h2 id="notes-heading" class="section-title">Random thoughts so far</h2>
+        <p class="section-lead">Still getting to know you, so bear with me.</p>
+      </div>
+
+      <div class="notes-stack">
+        <article class="card note-card">
+          <div class="note-meta">
+            <span class="note-code">Togo</span>
+          </div>
+          <p class="note-body">
+            I've been to Togo once years ago, I was still in JSS2 😂😭 and honestly? I don't remember a single thing about it 😂. You'll have to put me on, maybe I'll add it to my list of places to visit next year.
+          </p>
+        </article>
+
+        <article class="card note-card">
+          <div class="note-meta">
+            <span class="note-code">Babcock</span>
+          </div>
+          <p class="note-body">
+            Nursing school seems actually tougher than most people know... success in your final year project, Princess.
+          </p>
+        </article>
+
+        <article class="card note-card">
+          <div class="note-meta">
+            <span class="note-code">My lawyer</span>
+          </div>
+          <p class="note-body">
+            I'm still waiting for your supersenses to pick up 😂😂😂<br>
+            even as my bribe receiving lawyer 😂
+          </p>
+        </article>
+
+        <article class="card note-card">
+          <div class="note-meta">
+            <span class="note-code">Quiet spots</span>
+          </div>
+          <p class="note-body">
+            I like that you prefer calm, quiet outings. Way better than loud places where you can't even hear each other talk.
+          </p>
+        </article>
+
+        <div class="photo-slot">
+          <span class="photo-slot-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="2.5" />
+              <circle cx="9" cy="10.5" r="1.5" />
+              <path d="M21 15l-4.5-4.5L9 18" />
+            </svg>
+          </span>
+          <p class="photo-slot-text">I woulda added your pictures, but you ain't sent em yet 😂</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="outing-section" class="section reveal" aria-labelledby="outing-heading">
+      <div class="section-header">
+        <h2 id="outing-heading" class="section-title">Whenever you're free</h2>
+        <p class="section-lead">Pick whatever sounds calmest to you.</p>
+      </div>
+
+      <div class="builder-block">
+        <p class="builder-step-label">Pick a vibe</p>
+        <div class="vibe-grid" role="group" aria-label="Quiet outing options">
+          <button type="button" class="vibe-card is-selected" data-vibe="Quiet café" aria-pressed="true">
+            <span class="vibe-title">Quiet café</span>
+            <span class="vibe-desc">Good coffee or tea, corner table, no noise.</span>
+          </button>
+          <button type="button" class="vibe-card" data-vibe="Dessert &amp; chill" aria-pressed="false">
+            <span class="vibe-title">Dessert &amp; chill</span>
+            <span class="vibe-desc">Ice cream or pastries, somewhere relaxed.</span>
+          </button>
+          <button type="button" class="vibe-card" data-vibe="Evening walk &amp; sit-down" aria-pressed="false">
+            <span class="vibe-title">Evening walk &amp; sit-down</span>
+            <span class="vibe-desc">Fresh air, quiet spot, easy conversation.</span>
+          </button>
+          <button type="button" class="vibe-card" data-vibe="Calm dinner" aria-pressed="false">
+            <span class="vibe-title">Calm dinner</span>
+            <span class="vibe-desc">Good food, low music, zero stress.</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="builder-block">
+        <p class="builder-step-label">What energy are you bringing?</p>
+        <div class="energy-row" role="group" aria-label="Expected reply energy">
+          <button type="button" class="energy-pill" data-energy="One-word answers" aria-pressed="false">
+            One-word answers
+          </button>
+          <button type="button" class="energy-pill is-selected" data-energy="Heavy sarcasm" aria-pressed="true">
+            Heavy sarcasm
+          </button>
+          <button type="button" class="energy-pill" data-energy="Actually talking today" aria-pressed="false">
+            Actually talking today
+          </button>
+        </div>
+      </div>
+
+      <div id="princess-pass" class="pass-card" aria-label="Princess Pass">
+        <div class="pass-top">
+          <span class="pass-brand">PRINCESS PASS</span>
+          <span class="pass-serial">FOR GINA</span>
+        </div>
+
+        <div class="pass-route">
+          <div class="route-point">
+            <span class="route-code">Lomé / BU</span>
+            <span class="route-sub">From</span>
+          </div>
+          <div class="route-divider" aria-hidden="true">
+            <span class="route-line"></span>
+            <svg class="route-plane" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
+            </svg>
+            <span class="route-line"></span>
+          </div>
+          <div class="route-point route-point-right">
+            <span class="route-code">Calm Spot</span>
+            <span class="route-sub">To</span>
+          </div>
+        </div>
+
+        <div class="pass-perforation" aria-hidden="true"></div>
+
+        <dl class="pass-details">
+          <div class="pass-field">
+            <dt>NAME</dt>
+            <dd>Georgina (Gina)</dd>
+          </div>
+          <div class="pass-field">
+            <dt>VIBE</dt>
+            <dd>Calm &amp; quiet</dd>
+          </div>
+          <div class="pass-field pass-field-wide">
+            <dt>PLAN</dt>
+            <dd id="pass-vibe">Quiet café</dd>
+          </div>
+          <div class="pass-field">
+            <dt>ENERGY</dt>
+            <dd id="pass-energy">Heavy sarcasm</dd>
+          </div>
+          <div class="pass-field">
+            <dt>SARCASM</dt>
+            <dd id="pass-sarcasm">Heavy</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="pass-actions">
+        <button id="copy-pass-btn" class="btn-secondary" type="button">Copy</button>
+        <a id="whatsapp-link" class="btn-primary" href="https://wa.me/" target="_blank" rel="noopener noreferrer">
+          Send on WhatsApp
+        </a>
+      </div>
+      <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="review-section" class="section reveal" aria-labelledby="review-heading">
+      <div class="card review-card">
+        <h2 id="review-heading" class="section-title">Rate this in one word</h2>
+        <p class="section-lead">Keep it short, I know how you type.</p>
+
+        <div class="review-pills" role="group" aria-label="One-word site review">
+          <button type="button" class="review-pill" data-review="Cute." aria-pressed="false">Cute.</button>
+          <button type="button" class="review-pill" data-review="Okay." aria-pressed="false">Okay.</button>
+          <button type="button" class="review-pill" data-review="Nice." aria-pressed="false">Nice.</button>
+          <button type="button" class="review-pill" data-review="Mid." aria-pressed="false">Mid.</button>
+        </div>
+
+        <p id="review-response" class="review-response" aria-live="polite">
+          Tap one.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made for Gina.</p>
+    <img src="signature.png" alt="Signature" class="footer-signature">
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

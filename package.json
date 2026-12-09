@@ -1,0 +1,15 @@
+{
+  "name": "gina",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/api.test.mjs",
+    "hash-passphrase": "node scripts/hash_passphrase.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
+
