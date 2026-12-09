@@ -88,7 +88,7 @@ test('fails closed with 401 when unauthenticated', async () => {
   const pingResp = await fetch(`${baseUrl}/api/ping`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ reason: 'Check WhatsApp' })
+    body: JSON.stringify({ reason: 'Check Snap' })
   });
   assert.equal(pingResp.status, 401);
 });
@@ -197,7 +197,7 @@ test('authenticates, enforces CSRF & method allow-list, completes CRUD + ping co
       'x-csrf-token': csrf,
       'Content-Type': 'application/json'
     },
-    body: JSON.stringify({ reason: 'Check WhatsApp', message: 'Pick up!' })
+    body: JSON.stringify({ reason: 'Check Snap', message: 'Pick up!' })
   });
   assert.equal(ping1.status, 200);
 

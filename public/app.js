@@ -33,7 +33,7 @@
 
   var state = {
     dimMode: false,
-    pingReason: 'Check WhatsApp',
+    pingReason: 'Check Snap',
     author: 'Gina',
     tag: 'Talk later',
     filter: 'open',
