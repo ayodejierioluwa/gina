@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
   <meta name="referrer" content="no-referrer">
   <!-- TODO(security): frame-ancestors 'none', X-Frame-Options: DENY, X-Content-Type-Options: nosniff, and Permissions-Policy are enforced in vercel.json and lib/security.js HTTP response headers. -->
   <title>For Princess Gina</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
+
 <body>
   <header class="status-bar" aria-label="Status bar">
     <div class="status-bar-inner">
@@ -29,7 +32,8 @@
   </header>
 
   <main class="editorial-column">
-    <section id="lock-view" class="lock-section" aria-labelledby="lock-title">
+    <div class="journal-page">
+      <section id="lock-view" class="lock-section" aria-labelledby="lock-title">
       <p class="eyebrow">For Princess Gina</p>
       <h1 id="lock-title" class="hero-title">Notes for later</h1>
       <p class="hero-subtitle">
@@ -39,16 +43,8 @@
       <form id="login-form" class="card lock-card" novalidate>
         <label for="passphrase-input" class="field-label">Secret word</label>
         <div class="lock-row">
-          <input
-            id="passphrase-input"
-            class="text-input"
-            type="password"
-            autocomplete="current-password"
-            minlength="8"
-            maxlength="128"
-            placeholder="Secret word"
-            required
-          >
+          <input id="passphrase-input" class="text-input" type="password" autocomplete="current-password" minlength="8"
+            maxlength="128" placeholder="Secret word" required>
           <button id="unlock-btn" class="btn-primary" type="submit">Open</button>
         </div>
         <p id="login-error" class="form-status form-status-error" role="status" aria-live="polite"></p>
@@ -60,7 +56,8 @@
         <p class="eyebrow">For Princess Gina</p>
         <h1 class="hero-title">Drop whatever you want us to talk about later.</h1>
         <p class="hero-subtitle">
-          Random thoughts, long rants, or anything you want to bring up next time we talk. And if you need my attention or can't reach me, ping me from here.
+          Random thoughts, long rants, or anything you want to bring up next time we talk. And if you need my attention
+          or can't reach me, ping me from here.
         </p>
       </div>
 
@@ -81,13 +78,8 @@
         </div>
 
         <label for="ping-message" class="sr-only">Optional short message</label>
-        <input
-          id="ping-message"
-          class="text-input"
-          type="text"
-          maxlength="140"
-          placeholder="Add a quick note if you want (optional)"
-        >
+        <input id="ping-message" class="text-input" type="text" maxlength="140"
+          placeholder="Add a quick note if you want (optional)">
 
         <div class="card-action-row">
           <button id="ping-btn" class="btn-primary btn-full" type="button">Ping me</button>
@@ -109,18 +101,14 @@
           </div>
 
           <label for="note-text" class="sr-only">Your note</label>
-          <textarea
-            id="note-text"
-            class="text-area"
-            rows="4"
-            maxlength="1000"
-            placeholder="What's on your mind?"
-            required
-          ></textarea>
+          <textarea id="note-text" class="text-area" rows="4" maxlength="1000" placeholder="What's on your mind?"
+            required></textarea>
 
           <div class="tag-row" role="group" aria-label="Note tag">
-            <button type="button" class="tag-pill is-selected" data-tag="Talk later" aria-pressed="true">Talk later</button>
-            <button type="button" class="tag-pill" data-tag="Random thought" aria-pressed="false">Random thought</button>
+            <button type="button" class="tag-pill is-selected" data-tag="Talk later" aria-pressed="true">Talk
+              later</button>
+            <button type="button" class="tag-pill" data-tag="Random thought" aria-pressed="false">Random
+              thought</button>
             <button type="button" class="tag-pill" data-tag="Rant" aria-pressed="false">Rant</button>
             <button type="button" class="tag-pill" data-tag="Quiet outing" aria-pressed="false">Quiet outing</button>
           </div>
@@ -156,13 +144,15 @@
         <div id="notes-list" class="notes-list"></div>
       </section>
     </section>
-  </main>
 
-  <footer class="site-footer">
-    <p>For Princess Gina.</p>
-    <img src="/signature.png" alt="Signature" class="footer-signature">
-  </footer>
+      <footer class="site-footer">
+        <p class="footer-note">For Princess Gina.</p>
+        <img src="/signature.png" alt="Signature" class="footer-signature">
+      </footer>
+    </div>
+  </main>
 
   <script src="/app.js" defer></script>
 </body>
+
 </html>
