@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
-import { createAppServer } from '../server.mjs';
+import { createAppServer } from '../scripts/dev_server.mjs';
 import { hashPassphrase, resetRateLimitsForTest } from '../lib/security.js';
 
 let server;

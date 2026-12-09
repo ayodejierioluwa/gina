@@ -34,3 +34,4 @@ npm test
      - **Telegram Bot:** `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`
      - **ntfy.sh:** `NTFY_TOPIC` (and optional `NTFY_TOKEN`)
      - **Email (Resend):** `RESEND_API_KEY`, `PING_TO_EMAIL`, `PING_FROM_EMAIL`
+

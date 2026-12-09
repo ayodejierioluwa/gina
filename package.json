@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node server.mjs",
+    "start": "node scripts/dev_server.mjs",
     "test": "node --test tests/api.test.mjs",
     "hash-passphrase": "node scripts/hash_passphrase.mjs"
   },

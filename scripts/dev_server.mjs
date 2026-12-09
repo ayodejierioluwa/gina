@@ -10,12 +10,13 @@ import {
   handleNoteById,
   handleNotes,
   handlePing
-} from './lib/handlers.js';
-import { applySecurityHeaders, hashPassphrase, sendJson } from './lib/security.js';
+} from '../lib/handlers.js';
+import { applySecurityHeaders, hashPassphrase, sendJson } from '../lib/security.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const PUBLIC_DIR = path.resolve(__dirname, 'public');
+const ROOT_DIR = path.resolve(__dirname, '..');
+const PUBLIC_DIR = path.resolve(ROOT_DIR, 'public');
 
 const STATIC_ASSETS = new Map([
   ['/', { file: 'index.html', mime: 'text/html; charset=utf-8' }],
@@ -31,8 +32,8 @@ const STATIC_ASSETS = new Map([
 ]);
 
 function loadLocalEnvFile(filename) {
-  const envPath = path.resolve(__dirname, filename);
-  if (!envPath.startsWith(__dirname + path.sep) || !fs.existsSync(envPath)) {
+  const envPath = path.resolve(ROOT_DIR, filename);
+  if (!envPath.startsWith(ROOT_DIR + path.sep) || !fs.existsSync(envPath)) {
     return;
   }
   const lines = fs.readFileSync(envPath, 'utf8').split(/\r?\n/);
